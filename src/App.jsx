@@ -4,7 +4,6 @@ import Footer from './components/layout/Footer';
 import LandingPage from './pages/LandingPage';
 import ChatPage from './pages/ChatPage';
 import MapPage from './pages/MapPage';
-import ValidationPage from './pages/ValidationPage';
 import DashboardPage from './pages/DashboardPage';
 import PulsoPage from './pages/PulsoPage';
 
@@ -18,24 +17,22 @@ export default function App() {
         {/* Chat has no header/footer — immersive */}
         <Route path="/cadastrar" element={<ChatPage />} />
 
-        {/* Map is fullscreen — minimal chrome */}
-        <Route path="/mapa" element={<MapPage />} />
-
-        {/* Pages with standard layout */}
+        {/* Map with standard layout */}
         <Route
-          path="/validar/:id"
+          path="/mapa"
           element={
             <>
-              <Header />
+              <Header variant="sesc" />
               <main style={{ minHeight: '100vh', paddingTop: '72px' }}>
-                <ValidationPage />
+                <MapPage />
               </main>
-              <Footer />
             </>
           }
         />
+
+        {/* Pages with standard layout */}
         <Route
-          path="/dashboard"
+          path="/inicio"
           element={
             <>
               <Header variant="sesc" />

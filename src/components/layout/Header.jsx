@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, MapPin } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import logoUrl from '../../assets/logo.jpeg';
 
 export default function Header({ variant = 'default' }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -9,172 +10,188 @@ export default function Header({ variant = 'default' }) {
 
   const navLinks = isSesc
     ? [
-        { to: '/dashboard', label: 'Dashboard' },
+        { to: '/inicio', label: 'Início' },
         { to: '/mapa', label: 'Mapa Vivo' },
         { to: '/pulso', label: 'Pulso Cultural' },
       ]
     : [
         { to: '/mapa', label: 'Mapa' },
         { to: '/cadastrar', label: 'Cadastrar' },
-        { to: '/dashboard', label: 'SESC' },
+        { to: '/inicio', label: 'SESC' },
       ];
 
   return (
-    <header
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        height: '72px',
-        background: 'rgba(255,255,255,0.95)',
-        backdropFilter: 'blur(12px)',
-        borderBottom: '1px solid var(--neutral-200)',
-        zIndex: 1000,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        padding: '0 24px',
-      }}
-    >
-      {/* Logo */}
-      <Link
-        to="/"
+    <>
+      <header
         style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          height: '72px',
+          background: 'var(--color-primary)',
+          zIndex: 1000,
           display: 'flex',
           alignItems: 'center',
-          gap: '10px',
-          textDecoration: 'none',
-          color: 'var(--brand-blue)',
+          justifyContent: 'space-between',
+          padding: '0 32px',
+          borderBottom: '3px solid var(--color-secondary)',
+          boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
         }}
       >
-        <div
+        {/* Logo */}
+        <Link
+          to="/"
           style={{
-            width: '36px',
-            height: '36px',
-            borderRadius: '10px',
-            background: 'var(--brand-blue)',
             display: 'flex',
             alignItems: 'center',
-            justifyContent: 'center',
+            textDecoration: 'none',
           }}
         >
-          <MapPin size={20} color="white" />
-        </div>
-        <span style={{ fontSize: '18px', fontWeight: 700, letterSpacing: '-0.3px' }}>
-          Mapa Vivo
-        </span>
-        {isSesc && (
-          <span
+          <div
             style={{
-              fontSize: '11px',
-              fontWeight: 600,
-              background: 'var(--brand-yellow)',
-              color: 'var(--brand-blue)',
-              padding: '2px 8px',
+              background: 'var(--color-white)',
+              padding: '4px 10px',
               borderRadius: '6px',
-              marginLeft: '4px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              height: '44px',
+              boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
             }}
           >
-            SESC
-          </span>
-        )}
-      </Link>
+            <img 
+              src={logoUrl} 
+              alt="Palco Aberto" 
+              style={{ height: '40px', width: 'auto', objectFit: 'contain' }} 
+            />
+          </div>
+        </Link>
 
-      {/* Desktop Nav */}
-      <nav
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '8px',
-        }}
-        className="desktop-nav"
-      >
-        {navLinks.map((link) => (
-          <Link
-            key={link.to}
-            to={link.to}
-            style={{
-              padding: '8px 16px',
-              borderRadius: '10px',
-              fontSize: '14px',
-              fontWeight: 500,
-              textDecoration: 'none',
-              color:
-                location.pathname === link.to
-                  ? 'var(--brand-blue)'
-                  : 'var(--neutral-700)',
-              background:
-                location.pathname === link.to
-                  ? 'var(--brand-blue-light)'
-                  : 'transparent',
-              transition: 'all 0.2s ease',
-            }}
-          >
-            {link.label}
-          </Link>
-        ))}
-      </nav>
+        {/* Desktop Nav */}
+        <nav
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '16px',
+          }}
+          className="desktop-nav"
+        >
+          {navLinks.map((link) => {
+            const isActive = location.pathname === link.to;
+            return (
+              <Link
+                key={link.to}
+                to={link.to}
+                style={
+                  isActive
+                    ? {
+                        padding: '6px 14px',
+                        background: 'var(--color-secondary)',
+                        color: 'var(--text-main)',
+                        borderRadius: '4px',
+                        fontSize: '14px',
+                        fontWeight: 700,
+                        textDecoration: 'none',
+                        boxShadow: '3px 3px 0 #C47E10',
+                        transition: 'all 150ms ease-out',
+                      }
+                    : {
+                        padding: '6px 14px',
+                        color: 'rgba(255,255,255,0.75)',
+                        fontSize: '14px',
+                        textDecoration: 'none',
+                        borderBottom: '2px solid transparent',
+                        transition: 'all 150ms ease-out',
+                      }
+                }
+                onMouseEnter={(e) => {
+                  if (!isActive) {
+                    e.currentTarget.style.color = 'var(--color-white)';
+                    e.currentTarget.style.borderBottom = '2px solid var(--color-secondary)';
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  if (!isActive) {
+                    e.currentTarget.style.color = 'rgba(255,255,255,0.75)';
+                    e.currentTarget.style.borderBottom = '2px solid transparent';
+                  }
+                }}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
 
-      {/* Mobile hamburger */}
-      <button
-        onClick={() => setMenuOpen(!menuOpen)}
-        style={{
-          display: 'none',
-          background: 'none',
-          border: 'none',
-          cursor: 'pointer',
-          padding: '8px',
-          color: 'var(--neutral-700)',
-        }}
-        className="mobile-menu-btn"
-        aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
-      >
-        {menuOpen ? <X size={24} /> : <Menu size={24} />}
-      </button>
+        {/* Mobile hamburger */}
+        <button
+          onClick={() => setMenuOpen(!menuOpen)}
+          style={{
+            display: 'none',
+            background: 'none',
+            border: 'none',
+            cursor: 'pointer',
+            padding: '8px',
+            color: 'var(--color-white)',
+          }}
+          className="mobile-menu-btn"
+          aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+        >
+          {menuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+
+
+      </header>
 
       {/* Mobile Drawer */}
       {menuOpen && (
         <div
           style={{
             position: 'fixed',
-            top: '72px',
+            top: '56px',
             left: 0,
             right: 0,
             bottom: 0,
-            background: 'rgba(255,255,255,0.98)',
-            backdropFilter: 'blur(12px)',
+            background: 'var(--bg-page)',
             padding: '24px',
             display: 'flex',
             flexDirection: 'column',
-            gap: '8px',
+            gap: '12px',
             zIndex: 999,
           }}
         >
-          {navLinks.map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              onClick={() => setMenuOpen(false)}
-              style={{
-                padding: '16px 20px',
-                borderRadius: '12px',
-                fontSize: '16px',
-                fontWeight: 500,
-                textDecoration: 'none',
-                color:
-                  location.pathname === link.to
-                    ? 'var(--brand-blue)'
-                    : 'var(--neutral-700)',
-                background:
-                  location.pathname === link.to
-                    ? 'var(--brand-blue-light)'
-                    : 'var(--neutral-100)',
-              }}
-            >
-              {link.label}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = location.pathname === link.to;
+            return (
+              <Link
+                key={link.to}
+                to={link.to}
+                onClick={() => setMenuOpen(false)}
+                style={
+                  isActive
+                    ? {
+                        padding: '12px 16px',
+                        background: 'var(--color-secondary)',
+                        color: 'var(--text-main)',
+                        borderRadius: '4px',
+                        fontSize: '14px',
+                        fontWeight: 700,
+                        textDecoration: 'none',
+                        boxShadow: '3px 3px 0 #C47E10',
+                      }
+                    : {
+                        padding: '12px 16px',
+                        color: 'var(--color-text)',
+                        fontSize: '16px',
+                        textDecoration: 'none',
+                      }
+                }
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </div>
       )}
 
@@ -187,6 +204,6 @@ export default function Header({ variant = 'default' }) {
           .mobile-menu-btn { display: block !important; }
         }
       `}</style>
-    </header>
+    </>
   );
 }

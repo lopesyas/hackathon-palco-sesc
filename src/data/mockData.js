@@ -1,7 +1,3 @@
-// ============================================
-// MAPA VIVO — Dados Mock Realistas
-// Artistas, validações, alertas de Pernambuco
-// ============================================
 
 export const CATEGORIES = [
   { id: 'repente', label: 'Repente', emoji: '🎤', color: '#0d4484' },
@@ -411,7 +407,6 @@ export const CITIES = [
 // Stats for dashboard
 export const STATS = {
   totalArtists: 16,
-  totalValidations: 579,
   totalCategories: 8,
   totalCities: 13,
   recentArtists: 3,
@@ -465,7 +460,7 @@ export const CHAT_STEPS = [
   },
   {
     id: 'done',
-    systemMessage: '🎊 Pronto, {name}! Seu perfil foi criado e já está no Mapa Vivo! A comunidade vai poder validar sua arte e o SESC vai te encontrar. Obrigado por fazer parte! 🎭',
+    systemMessage: '🎊 Pronto, {name}! Seu perfil foi criado e já está no Mapa Vivo! O SESC vai te encontrar. Obrigado por fazer parte! 🎭',
     field: null,
     type: 'done',
   },

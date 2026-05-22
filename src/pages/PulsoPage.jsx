@@ -5,198 +5,242 @@ import {
   Activity,
   ArrowRight,
   ShieldAlert,
-  Info
+  Info,
+  Mic,
+  Tent,
+  Music,
 } from 'lucide-react';
 import { PULSE_DATA, CATEGORIES } from '../data/mockData';
+
+const traditionIcon = (category) => {
+  switch (category) {
+    case 'mamulengo':
+      return <Activity size={24} color="#1B4FA8" />;
+    case 'circo':
+      return <Tent size={24} color="#1B4FA8" />;
+    case 'repente':
+      return <Mic size={24} color="#1B4FA8" />;
+    default:
+      return <Music size={24} color="#1B4FA8" />;
+  }
+};
 
 export default function PulsoPage() {
   const getStatusConfig = (status) => {
     switch (status) {
       case 'critical':
-        return { color: 'var(--alert-red)', bg: 'var(--alert-red-light)', icon: <ShieldAlert size={20} />, label: 'CRÍTICO' };
+        return { color: '#D93025', bg: '#FFF5F5', icon: <ShieldAlert size={20} />, label: 'CRÍTICO', border: '5px solid #D93025' };
       case 'warning':
-        return { color: 'var(--alert-orange)', bg: 'var(--alert-orange-light)', icon: <AlertTriangle size={20} />, label: 'ATENÇÃO' };
+        return { color: '#F5A623', bg: '#FFF3D6', icon: <AlertTriangle size={20} />, label: 'ATENÇÃO', border: '5px solid #1B4FA8' };
       case 'healthy':
-        return { color: 'var(--alert-green)', bg: 'var(--alert-green-light)', icon: <Activity size={20} />, label: 'SAUDÁVEL' };
+        return { color: '#1B4FA8', bg: '#E6F1FB', icon: <Activity size={20} />, label: 'SAUDÁVEL', border: '5px solid #1B4FA8' };
       default:
-        return { color: 'var(--neutral-600)', bg: 'var(--neutral-100)', icon: <Info size={20} />, label: 'INFO' };
+        return { color: 'var(--color-text-light)', bg: '#F5F8FF', icon: <Info size={20} />, label: 'INFO', border: '5px solid #1B4FA8' };
     }
   };
 
   const getTrendIcon = (trend) => {
     switch (trend) {
-      case 'up': return <TrendingUp size={16} color="var(--alert-green)" />;
-      case 'down': return <TrendingDown size={16} color="var(--alert-red)" />;
-      default: return <TrendingUp size={16} color="var(--alert-orange)" style={{ transform: 'rotate(45deg)' }} />;
+      case 'up': return <TrendingUp size={16} color="#1B4FA8" />;
+      case 'down': return <TrendingDown size={16} color="#D93025" />;
+      default: return <TrendingUp size={16} color="#F5A623" style={{ transform: 'rotate(45deg)' }} />;
     }
   };
 
   return (
-    <div style={{ padding: '32px 24px', maxWidth: '1000px', margin: '0 auto' }}>
-      
-      {/* Header */}
-      <div style={{ textAlign: 'center', marginBottom: '48px', marginTop: '16px' }}>
-        <div
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '8px',
-            background: 'var(--brand-yellow-light)',
-            color: 'var(--brand-yellow-dark)',
-            padding: '6px 16px',
-            borderRadius: '100px',
-            fontSize: '13px',
-            fontWeight: 700,
-            marginBottom: '16px',
-            letterSpacing: '0.5px',
-          }}
-        >
-          <Activity size={16} /> MONITORAMENTO EM TEMPO REAL
+    <div 
+      style={{ 
+        minHeight: '100vh', 
+        backgroundColor: '#FFFDF7',
+        padding: '32px 24px', 
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center'
+      }}
+    >
+      <div style={{ width: '100%', maxWidth: '1000px' }}>
+        {/* Header */}
+        <div style={{ textAlign: 'center', marginBottom: '48px', marginTop: '16px' }}>
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              background: '#E6F1FB',
+              color: '#1B4FA8',
+              padding: '8px 18px',
+              borderRadius: '100px',
+              fontSize: '12px',
+              fontFamily: 'var(--font)',
+              fontWeight: 600,
+              marginBottom: '16px',
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+              boxShadow: '3px 3px 0 #D0D8EC',
+              border: 'none'
+            }}
+          >
+            <Activity size={16} /> MONITORAMENTO EM TEMPO REAL
+          </div>
+          <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(36px, 5vw, 48px)', fontWeight: 800, letterSpacing: '-1px', marginBottom: '16px', color: 'var(--text-main)' }}>
+            Pulso Cultural
+          </h1>
+          <div style={{ width: '80px', height: '4px', background: 'var(--color-secondary)', margin: '0 auto 24px', borderRadius: '2px' }} />
+          <p style={{ fontSize: '16px', color: 'var(--neutral-600)', maxWidth: '640px', margin: '0 auto', lineHeight: 1.7 }}>
+            Análise de saúde das tradições culturais baseada em dados territoriais, envelhecimento de mestres e renovação geracional.
+          </p>
         </div>
-        <h1 style={{ fontSize: 'clamp(28px, 5vw, 40px)', fontWeight: 800, color: 'var(--neutral-900)', letterSpacing: '-1px', marginBottom: '16px' }}>
-          Pulso Cultural
-        </h1>
-        <p style={{ fontSize: '16px', color: 'var(--neutral-600)', maxWidth: '600px', margin: '0 auto', lineHeight: 1.6 }}>
-          Análise de saúde das tradições culturais baseada em dados territoriais, envelhecimento de mestres e renovação geracional.
-        </p>
-      </div>
 
-      {/* List of Traditions */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-        {PULSE_DATA.map((item) => {
-          const cat = CATEGORIES.find(c => c.id === item.category);
-          const status = getStatusConfig(item.status);
+        {/* List of Traditions */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+          {PULSE_DATA.map((item) => {
+            const cat = CATEGORIES.find((c) => c.id === item.category);
+            const status = getStatusConfig(item.status);
 
-          return (
-            <div
-              key={item.id}
-              style={{
-                background: 'white',
-                borderRadius: '16px',
-                border: `1px solid ${item.status === 'critical' ? 'var(--alert-red)' : 'var(--neutral-200)'}`,
-                boxShadow: item.status === 'critical' ? '0 0 0 1px var(--alert-red)' : 'var(--shadow-sm)',
-                overflow: 'hidden',
-              }}
-            >
-              {/* Card Header */}
+            return (
               <div
+                key={item.id}
                 style={{
-                  background: status.bg,
-                  padding: '16px 24px',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  borderBottom: `1px solid ${item.status === 'critical' ? 'rgba(220,38,38,0.2)' : 'var(--neutral-200)'}`,
-                  flexWrap: 'wrap',
-                  gap: '12px'
+                  borderRadius: '4px',
+                  border: `1px solid #E8EDF5`,
+                  overflow: 'hidden',
+                  borderLeft: status.border,
+                  transition: 'transform 0.1s ease',
+                  cursor: 'default',
+                  background: item.status === 'critical' ? '#FFF5F5' : '#FFFFFF',
+                  boxShadow: '3px 3px 0 #D0D8EC',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = 'translate(-2px, -2px)';
+                  e.currentTarget.style.boxShadow = '5px 5px 0 #D0D8EC';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = 'translate(0, 0)';
+                  e.currentTarget.style.boxShadow = '3px 3px 0 #D0D8EC';
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <div style={{ fontSize: '24px' }}>{cat?.emoji}</div>
-                  <h2 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--neutral-900)', margin: 0 }}>
-                    {item.tradition}
-                  </h2>
-                </div>
+                {/* Card Header */}
                 <div
                   style={{
+                    padding: '24px 32px',
                     display: 'flex',
+                    justifyContent: 'space-between',
                     alignItems: 'center',
-                    gap: '6px',
-                    background: 'white',
-                    color: status.color,
-                    padding: '6px 12px',
-                    borderRadius: '100px',
-                    fontSize: '12px',
-                    fontWeight: 700,
-                    boxShadow: '0 1px 2px rgba(0,0,0,0.05)'
+                    gap: '12px',
+                    flexWrap: 'wrap',
+                    background: item.status === 'critical' ? '#FFF5F5' : '#FFFFFF',
+                    borderBottom: '1px solid #E8EDF5'
                   }}
                 >
-                  {status.icon} {status.label}
-                </div>
-              </div>
-
-              {/* Card Body */}
-              <div style={{ padding: '24px' }}>
-                <p style={{ fontSize: '15px', color: 'var(--neutral-700)', marginBottom: '24px', lineHeight: 1.6 }}>
-                  {item.description}
-                </p>
-
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
-                    gap: '16px',
-                    marginBottom: '24px'
-                  }}
-                >
-                  {/* Metric: Artists */}
-                  <div style={{ background: 'var(--neutral-50)', padding: '16px', borderRadius: '12px', border: '1px solid var(--neutral-100)' }}>
-                    <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--neutral-500)', marginBottom: '8px', textTransform: 'uppercase' }}>
-                      Grupos Ativos
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+                    <div style={{ width: '48px', height: '48px', borderRadius: '4px', background: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #E8EDF5' }}>
+                      {traditionIcon(item.category)}
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
-                      <span style={{ fontSize: '24px', fontWeight: 800, color: 'var(--neutral-900)' }}>
+                    <h2 style={{ fontSize: '24px', fontFamily: 'var(--font-serif)', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
+                      {item.tradition}
+                    </h2>
+                  </div>
+                  <div
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      background: status.bg,
+                      color: status.color,
+                      padding: '3px 10px',
+                      borderRadius: '20px',
+                      fontSize: '11px',
+                      fontFamily: 'var(--font)',
+                      fontWeight: 600,
+                      letterSpacing: '0.1em',
+                      textTransform: 'uppercase',
+                      border: 'none'
+                    }}
+                  >
+                    {status.icon} {status.label}
+                  </div>
+                </div>
+
+                {/* Card Body */}
+                <div style={{ padding: '32px' }}>
+                  <p style={{ fontSize: '15px', color: 'var(--neutral-700)', marginBottom: '32px', lineHeight: 1.8 }}>
+                    {item.description}
+                  </p>
+
+                  <div
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+                      gap: '24px',
+                      marginBottom: '32px',
+                    }}
+                  >
+                    <div style={{ background: '#FFFDF7', padding: '24px', borderRadius: '4px', border: '1px solid #E8EDF5' }}>
+                      <div style={{ fontSize: '11px', fontFamily: 'var(--font)', fontWeight: 700, color: 'var(--neutral-600)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '8px' }}>
+                        Grupos Ativos
+                      </div>
+                      <div style={{ fontSize: '36px', fontFamily: 'var(--font-serif)', fontWeight: 700, color: 'var(--text-main)', lineHeight: 1.1 }}>
                         {item.artistsNow}
-                      </span>
-                      <span style={{ fontSize: '13px', color: 'var(--neutral-500)' }}>
+                      </div>
+                      <div style={{ fontSize: '13px', color: 'var(--neutral-600)', marginTop: '8px' }}>
                         (Eram {item.artists2019} em 2019)
-                      </span>
+                      </div>
+                      <div style={{ marginTop: '16px', display: 'flex', alignItems: 'center', gap: '6px', color: item.trend === 'down' ? '#D93025' : '#1B4FA8', fontFamily: 'var(--font)', fontWeight: 600, fontSize: '13px', background: '#FFFFFF', padding: '6px 10px', borderRadius: '4px', display: 'inline-flex', border: '1px solid #E8EDF5' }}>
+                        {getTrendIcon(item.trend)}
+                        {Math.abs(Math.round(((item.artistsNow - item.artists2019) / item.artists2019) * 100))}%
+                      </div>
                     </div>
-                    <div style={{ marginTop: '8px', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '13px', fontWeight: 600, color: item.trend === 'down' ? 'var(--alert-red)' : 'var(--alert-green)' }}>
-                      {getTrendIcon(item.trend)}
-                      {Math.abs(Math.round(((item.artistsNow - item.artists2019)/item.artists2019)*100))}%
+
+                    <div style={{ background: '#FFFDF7', padding: '24px', borderRadius: '4px', border: '1px solid #E8EDF5' }}>
+                      <div style={{ fontSize: '11px', fontFamily: 'var(--font)', fontWeight: 700, color: 'var(--neutral-600)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '8px' }}>
+                        Idade Média
+                      </div>
+                      <div style={{ fontSize: '36px', fontFamily: 'var(--font-serif)', fontWeight: 700, color: item.avgAge > 60 ? '#D93025' : 'var(--text-main)', lineHeight: 1.1 }}>
+                        {item.avgAge}
+                      </div>
+                      <div style={{ fontSize: '13px', color: 'var(--neutral-600)', marginTop: '8px' }}>
+                        anos
+                      </div>
+                    </div>
+
+                    <div style={{ background: '#FFFDF7', padding: '24px', borderRadius: '4px', border: '1px solid #E8EDF5' }}>
+                      <div style={{ fontSize: '11px', fontFamily: 'var(--font)', fontWeight: 700, color: 'var(--neutral-600)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '8px' }}>
+                        Novos Aprendizes
+                      </div>
+                      <div style={{ fontSize: '36px', fontFamily: 'var(--font-serif)', fontWeight: 700, color: item.newApprentices === 0 ? '#D93025' : 'var(--text-main)', lineHeight: 1.1 }}>
+                        {item.newApprentices}
+                      </div>
                     </div>
                   </div>
 
-                  {/* Metric: Age */}
-                  <div style={{ background: 'var(--neutral-50)', padding: '16px', borderRadius: '12px', border: '1px solid var(--neutral-100)' }}>
-                    <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--neutral-500)', marginBottom: '8px', textTransform: 'uppercase' }}>
-                      Idade Média
+                  <div
+                    style={{
+                      background: item.status === 'critical' ? '#FFF5F5' : '#E6F1FB',
+                      padding: '24px',
+                      borderRadius: '4px',
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: '16px',
+                      border: '1px solid #E8EDF5',
+                    }}
+                  >
+                    <div style={{ color: item.status === 'critical' ? '#D93025' : '#1B4FA8', marginTop: '4px', background: '#FFFFFF', padding: '8px', borderRadius: '50%', border: '1px solid #E8EDF5' }}>
+                      <ArrowRight size={20} />
                     </div>
-                    <div style={{ fontSize: '24px', fontWeight: 800, color: item.avgAge > 60 ? 'var(--alert-red)' : 'var(--neutral-900)' }}>
-                      {item.avgAge} <span style={{ fontSize: '16px', fontWeight: 600 }}>anos</span>
-                    </div>
-                  </div>
-
-                  {/* Metric: Apprentices */}
-                  <div style={{ background: 'var(--neutral-50)', padding: '16px', borderRadius: '12px', border: '1px solid var(--neutral-100)' }}>
-                    <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--neutral-500)', marginBottom: '8px', textTransform: 'uppercase' }}>
-                      Novos Aprendizes
-                    </div>
-                    <div style={{ fontSize: '24px', fontWeight: 800, color: item.newApprentices === 0 ? 'var(--alert-red)' : 'var(--neutral-900)' }}>
-                      {item.newApprentices}
+                    <div>
+                      <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--neutral-600)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '8px' }}>
+                        Ação Recomendada
+                      </div>
+                      <div style={{ fontSize: '15px', color: 'var(--text-main)', fontWeight: 600, lineHeight: 1.6 }}>
+                        {item.action}
+                      </div>
                     </div>
                   </div>
                 </div>
-
-                {/* Recommended Action */}
-                <div
-                  style={{
-                    background: item.status === 'critical' ? 'var(--alert-red-light)' : 'var(--brand-blue-light)',
-                    padding: '16px',
-                    borderRadius: '12px',
-                    display: 'flex',
-                    alignItems: 'flex-start',
-                    gap: '12px'
-                  }}
-                >
-                  <div style={{ color: item.status === 'critical' ? 'var(--alert-red)' : 'var(--brand-blue)', marginTop: '2px' }}>
-                    <ArrowRight size={20} />
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '13px', fontWeight: 700, color: item.status === 'critical' ? 'var(--alert-red)' : 'var(--brand-blue)', marginBottom: '4px' }}>
-                      Ação Recomendada
-                    </div>
-                    <div style={{ fontSize: '14px', color: 'var(--neutral-900)', fontWeight: 500, lineHeight: 1.5 }}>
-                      {item.action}
-                    </div>
-                  </div>
-                </div>
-
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </div>
   );
